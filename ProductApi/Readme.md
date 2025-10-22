@@ -2,7 +2,7 @@
 
 
 # Önemli
-appsettings.json içindeki `DefaultConnection` database url kendi veritabanınza göre ayarlamanız gerekir db pw ve db user 
+appsettings.json içindeki `DefaultConnection` değerini kendi veritabanınıza göre ayarlamanız gerekir. (DB user, password ve host)
 
 1. `cd ProductApi`
 2. `dotnet restore`
