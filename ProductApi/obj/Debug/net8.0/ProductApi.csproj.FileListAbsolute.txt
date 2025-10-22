@@ -103,3 +103,4 @@ C:\Users\Kaan\Desktop\ProductTask\ProductApi\obj\Debug\net8.0\refint\ProductApi.
 C:\Users\Kaan\Desktop\ProductTask\ProductApi\obj\Debug\net8.0\ProductApi.pdb
 C:\Users\Kaan\Desktop\ProductTask\ProductApi\obj\Debug\net8.0\ProductApi.genruntimeconfig.cache
 C:\Users\Kaan\Desktop\ProductTask\ProductApi\obj\Debug\net8.0\ref\ProductApi.dll
+C:\Users\Kaan\Desktop\ProductTask\ProductApi\obj\Debug\net8.0\ProductApi.sourcelink.json
