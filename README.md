@@ -7,7 +7,9 @@ Servis ve Front klasörlernin altındaki readme.md dosyalarından detaylı kurul
 ---
 
 ## 🧩 Klasör Yapısı
+```
 ProductTask/
 ├─ product-frontend/ # Next.js frontend
 ├─ ProductApi/ # .NET backend
 └─ README.md
+```
