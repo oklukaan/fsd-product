@@ -64,12 +64,12 @@ namespace ProductApi.API.Controllers
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == loginDto.Email);
             if (user == null)
             {
-                return Unauthorized("Invalid email or password");
+                return Unauthorized(new { message = "Invalid email or password" });
             }
 
             if (!_passwordHasher.VerifyPassword(loginDto.Password, user.PasswordHash))
             {
-                return Unauthorized("Invalid email or password");
+                return Unauthorized(new { message = "Invalid email or password" });
             }
 
             var token = _tokenService.CreateToken(user);

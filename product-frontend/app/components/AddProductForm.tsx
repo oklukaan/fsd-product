@@ -1,12 +1,13 @@
-// app/add-product/page.tsx
 'use client';
 
 import { useState } from 'react';
 import { CreateProductRequest } from '../types/product';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../lib/store';
 
-export default function AddProductPage() {
+export default function AddProductForm() {
   const [formData, setFormData] = useState<CreateProductRequest>({
     name: '',
     description: '',
@@ -16,6 +17,8 @@ export default function AddProductPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const router = useRouter();
+  
+  const { token } = useSelector((state: RootState) => state.auth);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -27,14 +30,21 @@ export default function AddProductPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!token) {
+      setMessage('❌ Ürün eklemek için giriş yapmalısınız');
+      return;
+    }
+
     setLoading(true);
     setMessage('');
 
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/product`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
         },
         body: JSON.stringify(formData),
       });
@@ -43,13 +53,16 @@ export default function AddProductPage() {
         setMessage('✅ Ürün başarıyla eklendi!');
         setFormData({ name: '', description: '', price: 0, stock: 0 });
         
-   
         setTimeout(() => {
-          router.push('/');
+          router.push('/list-products');
         }, 2000);
       } else {
-        const errorData = await response.json();
-        setMessage(`❌ Hata: ${errorData.title || 'Ürün eklenemedi'}`);
+        if (response.status === 401) {
+          setMessage('❌ Yetkiniz yok. Lütfen tekrar giriş yapın.');
+        } else {
+          const errorData = await response.json();
+          setMessage(`❌ Hata: ${errorData.message || 'Ürün eklenemedi'}`);
+        }
       }
     } catch (error) {
       setMessage('❌ API bağlantı hatası');
@@ -60,107 +73,113 @@ export default function AddProductPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <div className="container mx-auto px-4 py-8">
-        <div className="">
-          <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-bold text-gray-800">Yeni Ürün Ekle</h1>
-            <Link 
+    <div className="">
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-3xl font-bold text-gray-800">Yeni Ürün Ekle</h1>
+        <Link 
+          href="/list-products"
+          className="text-gray-600 hover:text-gray-800 transition-colors"
+        >
+          ← Ürün Listesine Dön
+        </Link>
+      </div>
+      
+      <div className="bg-white p-8 rounded-lg shadow-md">
+        {!token && (
+          <div className="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded mb-6">
+            🔒 Ürün eklemek için giriş yapmalısınız.
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Ürün Adı *
+            </label>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+              disabled={!token}
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
+              placeholder="Ürün adını girin"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Açıklama
+            </label>
+            <textarea
+              name="description"
+              value={formData.description}
+              onChange={handleChange}
+              rows={4}
+              disabled={!token}
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
+              placeholder="Ürün açıklamasını girin"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Fiyat *
+              </label>
+              <input
+                type="number"
+                name="price"
+                value={formData.price}
+                onChange={handleChange}
+                min="0.01"
+                step="0.01"
+                required
+                disabled={!token}
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Stok *
+              </label>
+              <input
+                type="number"
+                name="stock"
+                value={formData.stock}
+                onChange={handleChange}
+                min="0"
+                required
+                disabled={!token}
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
+              />
+            </div>
+          </div>
+
+          <div className="flex gap-4 pt-4">
+            <Link
               href="/list-products"
-              className="text-gray-600 hover:text-gray-800 transition-colors"
+              className="flex-1 bg-gray-500 text-white py-3 px-6 rounded-lg hover:bg-gray-600 transition-colors text-center"
             >
-              ← Ürün Listesine Dön
+              İptal
             </Link>
+            <button
+              type="submit"
+              disabled={loading || !token}
+              className="flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-400 transition-colors"
+            >
+              {loading ? 'Ekleniyor...' : token ? 'Ürünü Ekle' : 'Giriş Yap Gerekli'}
+            </button>
           </div>
-          
-          <div className="bg-white p-8 rounded-lg shadow-md">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Ürün Adı *
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Ürün adını girin"
-                />
-              </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Açıklama
-                </label>
-                <textarea
-                  name="description"
-                  value={formData.description}
-                  onChange={handleChange}
-                  rows={4}
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Ürün açıklamasını girin"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Fiyat *
-                  </label>
-                  <input
-                    type="number"
-                    name="price"
-                    value={formData.price}
-                    onChange={handleChange}
-                    min="0.01"
-                    step="0.01"
-                    required
-                    className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Stok *
-                  </label>
-                  <input
-                    type="number"
-                    name="stock"
-                    value={formData.stock}
-                    onChange={handleChange}
-                    min="0"
-                    required
-                    className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  />
-                </div>
-              </div>
-
-              <div className="flex gap-4 pt-4">
-                <Link
-                  href="/"
-                  className="flex-1 bg-gray-500 text-white py-3 px-6 rounded-lg hover:bg-gray-600 transition-colors text-center"
-                >
-                  İptal
-                </Link>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-400 transition-colors"
-                >
-                  {loading ? 'Ekleniyor...' : 'Ürünü Ekle'}
-                </button>
-              </div>
-
-              {message && (
-                <div className={`p-4 rounded-lg ${message.includes('✅') ? 'bg-green-100 text-green-800 border border-green-200' : 'bg-red-100 text-red-800 border border-red-200'}`}>
-                  {message}
-                </div>
-              )}
-            </form>
-          </div>
-        </div>
+          {message && (
+            <div className={`p-4 rounded-lg ${message.includes('✅') ? 'bg-green-100 text-green-800 border border-green-200' : 'bg-red-100 text-red-800 border border-red-200'}`}>
+              {message}
+            </div>
+          )}
+        </form>
       </div>
     </div>
   );
