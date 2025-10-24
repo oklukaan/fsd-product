@@ -31,7 +31,8 @@ namespace ProductApi.Application.Features.Products.Queries
                 Name = product.Name,
                 Description = product.Description,
                 Price = product.Price,
-                Stock = product.Stock
+                Stock = product.Stock,
+                ImageUrl = product.ImageUrl
             };
         }
     }

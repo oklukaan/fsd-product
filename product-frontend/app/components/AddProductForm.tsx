@@ -12,12 +12,13 @@ export default function AddProductForm() {
     name: '',
     description: '',
     price: 0,
-    stock: 0
+    stock: 0,
+    imageUrl: ''
   });
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const router = useRouter();
-  
+
   const { token } = useSelector((state: RootState) => state.auth);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -30,7 +31,7 @@ export default function AddProductForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!token) {
       setMessage('❌ Ürün eklemek için giriş yapmalısınız');
       return;
@@ -38,7 +39,8 @@ export default function AddProductForm() {
 
     setLoading(true);
     setMessage('');
-
+    console.log('Gönderilen Form Data:', formData); // DEBUG
+    console.log('Token:', token); // DEBUG
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products`, {
         method: 'POST',
@@ -51,8 +53,8 @@ export default function AddProductForm() {
 
       if (response.ok) {
         setMessage('✅ Ürün başarıyla eklendi!');
-        setFormData({ name: '', description: '', price: 0, stock: 0 });
-        
+        setFormData({ name: '', description: '', price: 0, stock: 0, imageUrl: '' });
+
         setTimeout(() => {
           router.push('/list-products');
         }, 2000);
@@ -76,14 +78,14 @@ export default function AddProductForm() {
     <div className="">
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-3xl font-bold text-gray-800">Yeni Ürün Ekle</h1>
-        <Link 
+        <Link
           href="/list-products"
           className="text-gray-600 hover:text-gray-800 transition-colors"
         >
           ← Ürün Listesine Dön
         </Link>
       </div>
-      
+
       <div className="bg-white p-8 rounded-lg shadow-md">
         {!token && (
           <div className="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded mb-6">
@@ -107,7 +109,23 @@ export default function AddProductForm() {
               placeholder="Ürün adını girin"
             />
           </div>
-
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Ürün Görsel URL
+            </label>
+            <input
+              type="url"
+              name="imageUrl"
+              value={formData.imageUrl}
+              onChange={handleChange}
+              disabled={!token}
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed"
+              placeholder="https://example.com/image.jpg"
+            />
+            <p className="text-sm text-gray-500 mt-1">
+              Örnek: https://images.unsplash.com/photo-1505740420928-5e560c06d30e
+            </p>
+          </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Açıklama
@@ -157,7 +175,24 @@ export default function AddProductForm() {
               />
             </div>
           </div>
-
+          {/* Görsel Önizleme */}
+          {formData.imageUrl && (
+            <div className="border rounded-lg p-4 bg-gray-50">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Görsel Önizleme
+              </label>
+              <div className="relative w-32 h-32 border rounded overflow-hidden">
+                <img
+                  src={formData.imageUrl}
+                  alt="Önizleme"
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    e.currentTarget.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPsOXcsO8biBidWx1bmFtYWRpxJ88L3RleHQ+PC9zdmc+';
+                  }}
+                />
+              </div>
+            </div>
+          )}
           <div className="flex gap-4 pt-4">
             <Link
               href="/list-products"

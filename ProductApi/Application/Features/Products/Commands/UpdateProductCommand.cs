@@ -45,7 +45,8 @@ namespace ProductApi.Application.Features.Products.Commands
                 Name = updatedProduct.Name,
                 Description = updatedProduct.Description,
                 Price = updatedProduct.Price,
-                Stock = updatedProduct.Stock
+                Stock = updatedProduct.Stock,
+                ImageUrl = updatedProduct.ImageUrl,
             };
         }
     }

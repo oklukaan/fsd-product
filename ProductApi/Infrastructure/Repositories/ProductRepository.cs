@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ProductApi.Infrastructure.Data;
 using ProductApi.Core.Entities;
-using ProductApi.Core.Interfaces;  
+using ProductApi.Core.Interfaces;
 
 namespace ProductApi.Infrastructure.Repositories
 {
@@ -41,9 +41,11 @@ namespace ProductApi.Infrastructure.Repositories
             existingProduct.Description = product.Description;
             existingProduct.Price = product.Price;
             existingProduct.Stock = product.Stock;
+            existingProduct.ImageUrl = product.ImageUrl;
             existingProduct.UpdatedAt = DateTime.UtcNow;
 
             await _context.SaveChangesAsync();
+            Console.WriteLine($"Repository Update Success - ImageUrl: {existingProduct.ImageUrl}");
             return existingProduct;
         }
 

@@ -88,6 +88,20 @@ const authSlice = createSlice({
                 const userData = localStorage.getItem('user');
 
                 if (token) {
+                    try {
+                        const payload = JSON.parse(atob(token.split('.')[1]));
+                        const exp = payload.exp * 1000; 
+                        if (Date.now() >= exp) {
+                            localStorage.removeItem('token');
+                            localStorage.removeItem('user');
+                            return;
+                        }
+                    } catch {
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('user');
+                        return;
+                    }
+
                     state.token = token;
                 }
 

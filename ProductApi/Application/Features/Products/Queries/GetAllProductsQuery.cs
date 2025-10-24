@@ -27,7 +27,8 @@ namespace ProductApi.Application.Features.Products.Queries
                 Name = p.Name,
                 Description = p.Description,
                 Price = p.Price,
-                Stock = p.Stock
+                Stock = p.Stock,
+                ImageUrl =p.ImageUrl
             }).ToList();
         }
     }

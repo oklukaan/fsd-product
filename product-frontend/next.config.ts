@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    unoptimized: true,
     domains: ['picsum.photos'],
-    // Veya daha güvenli yaklaşım için:
     remotePatterns: [
       {
         protocol: 'https',
