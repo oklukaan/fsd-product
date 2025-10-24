@@ -4,7 +4,8 @@ import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ReduxProvider from "./providers/ReduxProvider";
-
+import { NextIntlClientProvider } from "next-intl";
+import LanguageSwitcher from "./components/LanguageSwitcher";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -20,21 +21,27 @@ export const metadata: Metadata = {
   description: 'Next.js ile geliştirilmiş ürün yönetim sistemi',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
     <html lang="tr">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ReduxProvider>
-          <Header />
-          {children}
-          <Footer />
-        </ReduxProvider>
+        <NextIntlClientProvider>
+          <div className="p-4 border-b border-gray-200">
+            <LanguageSwitcher />
+          </div>
+          <ReduxProvider>
+            <Header />
+            {children}
+            <Footer />
+          </ReduxProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
