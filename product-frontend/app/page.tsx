@@ -1,14 +1,22 @@
 // app/page.tsx
 import { useTranslations } from 'next-intl';
 
-import Hero from "./components/Hero";
+import LuxuryHero from './components/LuxuryHero';
+import BrandBar from './components/BrandBar';
+import FeaturedList from './components/FeaturedList';
 
 export default function Home() {
   const t = useTranslations('HomePage');
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      <h1>{t('title')}</h1>;
-      <Hero />
+      <LuxuryHero
+        eyebrow="New"
+        heroImageSrc="lux.png"
+      />
+      <BrandBar
+        dark={true}
+      />
+      <FeaturedList />
 
     </div>
   );

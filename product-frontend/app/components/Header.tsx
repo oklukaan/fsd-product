@@ -6,12 +6,16 @@ import { logout } from '../../lib/slices/authSlice';
 import { AppDispatch, RootState } from '../../lib/store';
 import { useRouter } from 'next/navigation';
 import { useCart } from '../hooks/useCart';
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
 export default function Header() {
     const dispatch = useDispatch<AppDispatch>();
     const { user, token } = useSelector((state: RootState) => state.auth);
     const { totalQuantity } = useCart();
     const router = useRouter();
+    const t = useTranslations('Header');
+
     const isAuthenticated = !!user && !!token;
 
     const handleLogout = () => {
@@ -23,23 +27,37 @@ export default function Header() {
         <header className="bg-white shadow-sm">
             <div className="container mx-auto px-4 py-6">
                 <div className="flex justify-between items-center">
-                    <Link href="/" className="text-gray-600 hover:text-blue-600 transition-colors">
-                        <h1 className="text-2xl font-bold text-gray-800">Ürün Yönet</h1>
+                    {/* Logo ve Başlık */}
+                    <Link href="/" className="text-gray-600 hover:text-blue-600 transition-colors flex flex-row gap-2 items-center">
+                        <Image
+                            src={'/logo3.png'}
+                            width={50}
+                            height={30}
+                            alt='logo'
+                            loading='lazy'
+                        />
+                        <h1 className="text-2xl font-bold text-gray-800">
+                            {t('title')}
+                        </h1>
                     </Link>
+
+                    {/* Navigasyon */}
                     <nav className="flex gap-6 items-center">
                         <Link href="/" className="text-gray-600 hover:text-blue-600 transition-colors">
-                            Anasayfa
+                            {t('home')}
                         </Link>
                         <Link href="/list-products" className="text-gray-600 hover:text-blue-600 transition-colors">
-                            Ürünler
+                            {t('products')}
                         </Link>
 
                         {isAuthenticated && (
                             <Link href="/add-product" className="text-gray-600 hover:text-blue-600 transition-colors">
-                                Ürün Ekle
+                                {t('addProduct')}
                             </Link>
                         )}
-
+                        <Link href="/admin" className="text-gray-600 hover:text-blue-600 transition-colors">
+                            {t('admin')}
+                        </Link>
                         {/* Sepet İkonu */}
                         <Link href="/cart" className="relative text-gray-600 hover:text-blue-600 transition-colors">
                             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -58,13 +76,13 @@ export default function Header() {
                             {isAuthenticated ? (
                                 <div className="flex items-center gap-4">
                                     <span className="text-sm text-gray-700">
-                                        Hoş geldin, {user?.firstName}
+                                        {t('welcome', { name: user?.firstName || 'User' })}
                                     </span>
                                     <button
                                         onClick={handleLogout}
                                         className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm transition-colors"
                                     >
-                                        Çıkış Yap
+                                        {t('logout')}
                                     </button>
                                 </div>
                             ) : (
@@ -73,13 +91,13 @@ export default function Header() {
                                         href="/login"
                                         className="text-gray-600 hover:text-blue-600 transition-colors text-sm"
                                     >
-                                        Giriş Yap
+                                        {t('login')}
                                     </Link>
                                     <Link
                                         href="/register"
                                         className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors"
                                     >
-                                        Kayıt Ol
+                                        {t('register')}
                                     </Link>
                                 </div>
                             )}

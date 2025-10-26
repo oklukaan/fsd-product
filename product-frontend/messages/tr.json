@@ -1,5 +1,31 @@
 {
   "HomePage": {
-    "title": "Selam"
+    "title": "Ürün Yönetim Sistemi",
+    "description": "Modern ve kullanışlı ürün yönetim sistemi ile ürünlerinizi kolayca yönetin, listeleyin ve takip edin.",
+    "productListing": {
+      "title": "Ürün Listeleme",
+      "description": "Tüm ürünlerinizi düzenli bir şekilde listeleyin ve kolayca yönetin.",
+      "button": "Ürünleri Gör"
+    },
+    "productAdding": {
+      "title": "Ürün Ekleme",
+      "description": "Yeni ürünleri hızlıca ekleyin ve stok bilgilerini güncel tutun.",
+      "button": "Ürün Ekle"
+    }
+  },
+  "Header": {
+    "title": "Ürün Yönet",
+    "home": "Anasayfa",
+    "products": "Ürünler",
+    "addProduct": "Ürün Ekle",
+    "cart": "Sepet",
+    "welcome": "Hoş geldin, {name}",
+    "logout": "Çıkış Yap",
+    "login": "Giriş Yap",
+    "register": "Kayıt Ol",
+    "admin":"Admin Sayfası"
+  },
+  "Footer": {
+    "title": "2024 ÜrünYönetim Sistemi. Tüm hakları saklıdır."
   }
 }

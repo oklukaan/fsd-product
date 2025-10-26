@@ -1,5 +1,31 @@
 {
   "HomePage": {
-    "title": "Hello world!"
+    "title": "Product Management System",
+    "description": "Manage, list, and track your products easily with our modern and user-friendly product management system.",
+    "productListing": {
+      "title": "Product Listing",
+      "description": "List all your products in an organized way and manage them easily.",
+      "button": "View Products"
+    },
+    "productAdding": {
+      "title": "Add Product",
+      "description": "Quickly add new products and keep stock information up to date.",
+      "button": "Add Product"
+    }
+  },
+  "Header": {
+    "title": "Product Management",
+    "home": "Home",
+    "products": "Products",
+    "addProduct": "Add Product",
+    "cart": "Cart",
+    "welcome": "Welcome, {name}",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register",
+    "admin":"Admin Page"
+  },
+  "Footer": {
+    "title": "2024 Product Management System. All rights reserved."
   }
 }

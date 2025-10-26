@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import ReduxProvider from "./providers/ReduxProvider";
 import { NextIntlClientProvider } from "next-intl";
 import LanguageSwitcher from "./components/LanguageSwitcher";
+import InitAuthClient from "./components/InitAuthClient";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -28,15 +29,17 @@ export default async function RootLayout({
 }>) {
 
   return (
-    <html lang="tr">
+    <html >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <NextIntlClientProvider>
-          <div className="p-4 border-b border-gray-200">
-            <LanguageSwitcher />
-          </div>
           <ReduxProvider>
+            <InitAuthClient />
+            <div className="p-4 border-b border-gray-200">
+              <LanguageSwitcher />
+            </div>
+
             <Header />
             {children}
             <Footer />

@@ -16,7 +16,7 @@ interface AuthState {
 
 const initialState: AuthState = {
     user: null,
-    token: typeof window !== 'undefined' ? localStorage.getItem('token') : null,
+    token: null,
     isLoading: false,
     error: null,
 };
@@ -30,6 +30,7 @@ export const loginUser = createAsyncThunk(
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(credentials),
+
             });
 
             if (!response.ok) {
@@ -76,7 +77,7 @@ const authSlice = createSlice({
             state.error = null;
             if (typeof window !== 'undefined') {
                 localStorage.removeItem('token');
-                localStorage.removeItem('user'); // user'ı da temizle
+                localStorage.removeItem('user');
             }
         },
         clearError: (state) => {
@@ -90,7 +91,7 @@ const authSlice = createSlice({
                 if (token) {
                     try {
                         const payload = JSON.parse(atob(token.split('.')[1]));
-                        const exp = payload.exp * 1000; 
+                        const exp = payload.exp * 1000;
                         if (Date.now() >= exp) {
                             localStorage.removeItem('token');
                             localStorage.removeItem('user');
@@ -127,7 +128,8 @@ const authSlice = createSlice({
                 state.token = action.payload.token;
                 if (typeof window !== 'undefined') {
                     localStorage.setItem('token', action.payload.token);
-                    localStorage.setItem('user', JSON.stringify(action.payload.user)); // User'ı da kaydet
+                    localStorage.setItem('user', JSON.stringify(action.payload.user));
+                    document.cookie = `token=${action.payload.token}; path=/; max-age=604800; samesite=strict` // 7 gün
                 }
             })
             .addCase(loginUser.rejected, (state, action) => {
@@ -144,7 +146,8 @@ const authSlice = createSlice({
                 state.token = action.payload.token;
                 if (typeof window !== 'undefined') {
                     localStorage.setItem('token', action.payload.token);
-                    localStorage.setItem('user', JSON.stringify(action.payload.user)); // User'ı da kaydet
+                    localStorage.setItem('user', JSON.stringify(action.payload.user));
+                    document.cookie = `token=${action.payload.token}; path=/; max-age=604800; samesite=strict` // 7 gün
                 }
             })
             .addCase(registerUser.rejected, (state, action) => {
