@@ -16,4 +16,4 @@ ProductTask/
 
 # Projem Hakkında
 
-![Proje Logo](./product-frontend/public/logo3.png)
+![Proje Logo](./product-frontend/public/main.png)
