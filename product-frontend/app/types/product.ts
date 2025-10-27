@@ -5,6 +5,7 @@ export interface Product {
   price: number;
   stock: number;
   imageUrl: string;
+  createdAt?:string;
 }
 
 export interface CreateProductRequest {
@@ -13,4 +14,5 @@ export interface CreateProductRequest {
   price: number;
   stock: number;
   imageUrl: string;
+  createdAt?:string;
 }

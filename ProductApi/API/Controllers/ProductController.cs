@@ -18,11 +18,19 @@ namespace ProductApi.API.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetProducts()
+        public async Task<IActionResult> GetProducts([FromQuery] int? from = null, [FromQuery] int? to = null)
         {
-            var query = new GetAllProductsQuery();
-            var products = await _mediator.Send(query);
-            return Ok(products);
+            if (from.HasValue && to.HasValue)
+            {
+                if (from.Value > to.Value)
+                    return BadRequest("from must be <= to");
+                var query = new GetProductsByIdRangeQuery(from.Value, to.Value);
+                var products = await _mediator.Send(query);
+                return Ok(products);
+            }
+            var queryAll = new GetAllProductsQuery();
+            var productsAll = await _mediator.Send(queryAll);
+            return Ok(productsAll);
         }
 
         [HttpGet("{id}")]
@@ -30,10 +38,10 @@ namespace ProductApi.API.Controllers
         {
             var query = new GetProductByIdQuery { Id = id };
             var product = await _mediator.Send(query);
-            
+
             if (product == null)
                 return NotFound();
-                
+
             return Ok(product);
         }
 
@@ -51,10 +59,10 @@ namespace ProductApi.API.Controllers
         {
             command.Id = id;
             var product = await _mediator.Send(command);
-            
+
             if (product == null)
                 return NotFound();
-                
+
             return Ok(product);
         }
 
@@ -64,10 +72,10 @@ namespace ProductApi.API.Controllers
         {
             var command = new DeleteProductCommand { Id = id };
             var result = await _mediator.Send(command);
-            
+
             if (!result)
                 return NotFound();
-                
+
             return NoContent();
         }
     }

@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import LuxuryHero from './components/LuxuryHero';
 import BrandBar from './components/BrandBar';
 import FeaturedList from './components/FeaturedList';
+import BrowseByStyle from './components/BrowseByStyle';
 
 export default function Home() {
   const t = useTranslations('HomePage');
@@ -17,7 +18,7 @@ export default function Home() {
         dark={true}
       />
       <FeaturedList />
-
+      <BrowseByStyle />
     </div>
   );
 }

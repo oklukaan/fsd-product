@@ -59,5 +59,20 @@ namespace ProductApi.Infrastructure.Repositories
             await _context.SaveChangesAsync();
             return true;
         }
+        public async Task<List<Product>> GetByIdRangeAsync(int fromId, int toId, CancellationToken cancellationToken = default)
+        {
+            // Güvenlik: from <= to kontrolü optional ama iyi olur
+            if (fromId > toId)
+            {
+                return new List<Product>();
+            }
+
+            return await _context.Products
+                .AsNoTracking()
+                .OrderBy(p => p.Id)
+                .Skip(fromId)
+                .Take(toId)
+                .ToListAsync(cancellationToken);
+        }
     }
 }

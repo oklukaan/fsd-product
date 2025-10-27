@@ -46,7 +46,7 @@ export default function Header() {
                         <Link href="/" className="text-gray-600 hover:text-blue-600 transition-colors">
                             {t('home')}
                         </Link>
-                        <Link href="/list-products" className="text-gray-600 hover:text-blue-600 transition-colors">
+                        <Link href="/collection-list" className="text-gray-600 hover:text-blue-600 transition-colors">
                             {t('products')}
                         </Link>
 
@@ -89,13 +89,13 @@ export default function Header() {
                                 <div className="flex gap-3 items-center">
                                     <Link
                                         href="/login"
-                                        className="text-gray-600 hover:text-blue-600 transition-colors text-sm"
+                                        className="text-gray-600 hover:text-[#585858] transition-colors text-sm"
                                     >
                                         {t('login')}
                                     </Link>
                                     <Link
                                         href="/register"
-                                        className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors"
+                                        className="bg-black hover:bg-[#585858] text-white px-3 py-1 rounded text-sm transition-colors"
                                     >
                                         {t('register')}
                                     </Link>

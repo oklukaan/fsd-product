@@ -9,5 +9,6 @@ namespace ProductApi.Core.Interfaces
         Task<Product> CreateAsync(Product product);
         Task<Product?> UpdateAsync(Product product);
         Task<bool> DeleteAsync(int id);
+        Task<List<Product>> GetByIdRangeAsync(int fromId, int toId, CancellationToken cancellationToken = default);
     }
 }

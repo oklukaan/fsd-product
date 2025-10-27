@@ -24,10 +24,16 @@ let PRODUCTS: Product[] = [
     },
 ]
 
-const EXTERNAL_PRODUCTS_API = process.env.NEXT_PUBLIC_API_URL ? `${process.env.NEXT_PUBLIC_API_URL}/products` : ''
 
 export async function GET(req: Request) {
     try {
+        const { searchParams } = new URL(req.url);
+        const from = parseInt(searchParams.get('from') || '1');
+        const to = parseInt(searchParams.get('to') || '3');
+        console.log("from",from)
+        const EXTERNAL_PRODUCTS_API = process.env.NEXT_PUBLIC_API_URL
+            ? `${process.env.NEXT_PUBLIC_API_URL}/products?from=${from}&to=${to}`
+            : ''
         if (EXTERNAL_PRODUCTS_API) {
             const cookieStore = cookies();
             const token = (await cookieStore).get('token');
