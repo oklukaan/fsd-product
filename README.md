@@ -13,3 +13,5 @@ ProductTask/
 ├─ ProductApi/ # .NET backend
 └─ README.md
 ```
+
+![Proje Logo](./product-frontend/public/main.png)
